@@ -5,3 +5,24 @@
   {1.5ex \@plus .2ex}%
   {\normalfont\normalsize\bfseries}}
 \makeatother
+% Start page numbering at zero
+\AtBeginDocument{\setcounter{page}{0}}
+
+% Start numbered sections on even pages
+\newcommand{\cleartoevenpage}{%
+  \clearpage
+  \ifodd\value{page}%
+    \null
+    \thispagestyle{empty}%
+    \newpage
+  \fi
+}
+
+\makeatletter
+\let\oldsection\section
+\renewcommand{\section}{%
+  \@ifstar
+    {\oldsection*}
+    {\cleartoevenpage\oldsection}%
+}
+\makeatother

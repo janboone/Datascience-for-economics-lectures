@@ -3,6 +3,7 @@
 data/
 marimo/
 .noexport/
+review_questions/
 
 
 # Byte-compiled / optimized / DLL files
